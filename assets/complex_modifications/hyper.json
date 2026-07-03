@@ -1,0 +1,122 @@
+{
+  "title": "Hyper Key + Sublayers (Apps / Window)",
+  "rules": [
+    {
+      "description": "Hyper Key: Caps Lock → ⌘⌃⌥⇧ when held · Right Shift + Caps Lock → toggle Caps Lock",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": { "mandatory": ["shift"], "optional": ["any"] }
+          },
+          "to": [
+            { "key_code": "caps_lock", "hold_down_milliseconds": 100 }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": { "optional": ["any"] }
+          },
+          "to": [
+            {
+              "key_code": "left_shift",
+              "modifiers": ["left_command", "left_control", "left_option"],
+              "lazy": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "App Layer: hold Hyper (Caps) + F, then tap J/K/L/M to launch apps",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f",
+            "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"], "optional": ["any"] }
+          },
+          "to": [{ "set_variable": { "name": "layer_apps", "value": 1 } }],
+          "to_after_key_up": [{ "set_variable": { "name": "layer_apps", "value": 0 } }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_apps", "value": 1 }],
+          "from": { "key_code": "j", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "open -a 'Google Chrome'" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_apps", "value": 1 }],
+          "from": { "key_code": "k", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "open -a 'Ghostty'" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_apps", "value": 1 }],
+          "from": { "key_code": "l", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "open -a 'Finder'" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_apps", "value": 1 }],
+          "from": { "key_code": "m", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "open -a 'Music'" }]
+        }
+      ]
+    },
+    {
+      "description": "Window Layer: hold Hyper (Caps) + S, then H/J/K/L snap · M center · Return full",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "s",
+            "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"], "optional": ["any"] }
+          },
+          "to": [{ "set_variable": { "name": "layer_window", "value": 1 } }],
+          "to_after_key_up": [{ "set_variable": { "name": "layer_window", "value": 0 } }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_window", "value": 1 }],
+          "from": { "key_code": "h", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "/Users/evgenydzhevadov/.config/karabiner/scripts/window.sh left" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_window", "value": 1 }],
+          "from": { "key_code": "l", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "/Users/evgenydzhevadov/.config/karabiner/scripts/window.sh right" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_window", "value": 1 }],
+          "from": { "key_code": "k", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "/Users/evgenydzhevadov/.config/karabiner/scripts/window.sh top" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_window", "value": 1 }],
+          "from": { "key_code": "j", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "/Users/evgenydzhevadov/.config/karabiner/scripts/window.sh bottom" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_window", "value": 1 }],
+          "from": { "key_code": "m", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "/Users/evgenydzhevadov/.config/karabiner/scripts/window.sh center" }]
+        },
+        {
+          "type": "basic",
+          "conditions": [{ "type": "variable_if", "name": "layer_window", "value": 1 }],
+          "from": { "key_code": "return_or_enter", "modifiers": { "optional": ["any"] } },
+          "to": [{ "shell_command": "/Users/evgenydzhevadov/.config/karabiner/scripts/window.sh full" }]
+        }
+      ]
+    }
+  ]
+}

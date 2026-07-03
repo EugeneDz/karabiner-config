@@ -1,0 +1,5 @@
+# Karabiner writes timestamped backups on every change — pure churn
+automatic_backups/
+
+# macOS cruft
+.DS_Store
